@@ -309,6 +309,20 @@ button,.square,select{ -webkit-tap-highlight-color:transparent}
 </aside>
 </main>
 <footer>XEQUE CHESS STUDIO · LUXURY CAREER · Pontuação salva neste navegador. Requer conexão à internet para carregar a biblioteca de regras.</footer>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(function (registration) {
+        console.info('Xeque Chess PWA: Service Worker ativo.', registration.scope);
+      })
+      .catch(function (error) {
+        console.error('Xeque Chess PWA: falha ao registrar Service Worker.', error);
+      });
+  });
+}
+</script>
+
 <script type="module">
 import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
 const $=s=>document.querySelector(s);
@@ -325,9 +339,6 @@ installButton.addEventListener('click',async()=>{
  deferredInstallPrompt=null;installButton.style.display='none';
 });
 window.addEventListener('appinstalled',()=>{installButton.style.display='none';});
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA offline indisponível:',err)));
-}
 
 
 const authGate=document.querySelector('#authGate');

@@ -24,5 +24,8 @@ O PWA precisa ser servido por HTTPS (ou localhost durante testes). Não funciona
 - O jogo importa chess.js de uma CDN; portanto, a partida precisa de internet na primeira carga. O service worker armazena os arquivos do próprio aplicativo, não garante funcionamento completo offline.
 - Este pacote não é um APK nem foi publicado na Google Play ou App Store.
 
+## Ajuste de instalação PWA (v2)
+O registro do Service Worker foi separado do módulo chess.js para que uma falha na CDN não impeça o navegador de reconhecer a PWA. O manifesto agora usa a raiz do app como start_url e declara ícones como any/maskable. Após substituir os arquivos no GitHub, abra o site, aguarde alguns segundos e atualize a página.
+
 ## Próxima etapa recomendada
 Conectar Supabase Auth, banco de dados e Storage; depois publicar a PWA e, se desejado, empacotar a mesma aplicação para lojas.
