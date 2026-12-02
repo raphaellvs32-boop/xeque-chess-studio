@@ -1,0 +1,28 @@
+# Xeque Chess Studio — pacote mobile (PWA)
+
+## O que é
+Este pacote adapta a versão web atual para telas de celular e prepara a instalação como Progressive Web App (PWA).
+
+## Recursos incluídos
+- Layout responsivo para celular, com tabuleiro priorizado e controles maiores para toque.
+- Manifesto PWA, ícones e service worker para cache do shell do aplicativo.
+- Botão de instalação quando o navegador oferece suporte.
+- Menu de login/cadastro e perfil visual já existentes no protótipo.
+
+## Como publicar e instalar
+O PWA precisa ser servido por HTTPS (ou localhost durante testes). Não funciona como PWA completo abrindo o `index.html` diretamente pelo gerenciador de arquivos.
+
+1. Publique o conteúdo desta pasta em um host HTTPS (por exemplo, hospedagem estática).
+2. Abra o endereço no Chrome/Edge (Android) ou Safari (iPhone).
+3. Android: use “Instalar app” ou menu ⋮ > “Instalar aplicativo”.
+4. iPhone: Safari > Compartilhar > “Adicionar à Tela de Início”.
+
+## Limitações importantes desta versão
+- Cadastro e login ainda são apenas protótipos de interface. Não há autenticação real nem armazenamento seguro de credenciais.
+- Foto de perfil é apenas pré-visualizada no navegador; ainda não é enviada para um servidor.
+- A pontuação/carreira continua salva localmente no navegador, sem sincronização entre dispositivos.
+- O jogo importa chess.js de uma CDN; portanto, a partida precisa de internet na primeira carga. O service worker armazena os arquivos do próprio aplicativo, não garante funcionamento completo offline.
+- Este pacote não é um APK nem foi publicado na Google Play ou App Store.
+
+## Próxima etapa recomendada
+Conectar Supabase Auth, banco de dados e Storage; depois publicar a PWA e, se desejado, empacotar a mesma aplicação para lojas.
