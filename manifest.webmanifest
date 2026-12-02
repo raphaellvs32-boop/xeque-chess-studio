@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Xeque Chess Studio",
+  "short_name": "Xeque Chess",
+  "description": "Xadrez, carreira e desafios em uma experiência Luxury.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100c08",
+  "theme_color": "#17120e",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
